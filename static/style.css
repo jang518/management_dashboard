@@ -1,0 +1,350 @@
+:root {
+  --bg: #eef3f7;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-strong: #ffffff;
+  --border: #d8e1eb;
+  --text: #0f172a;
+  --muted: #5b6678;
+  --good: #15803d;
+  --bad: #b91c1c;
+  --accent: #1d4ed8;
+  --shadow: 0 18px 48px rgba(15, 23, 42, 0.10);
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(29, 78, 216, 0.14), transparent 24%),
+    radial-gradient(circle at top right, rgba(21, 128, 61, 0.10), transparent 20%),
+    linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+}
+
+.dashboard-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 18px 28px;
+  overflow: visible;
+}
+
+.dashboard-header,
+.kpi-card,
+.chart-card,
+.table-card {
+  background: var(--surface);
+  border: 1px solid rgba(216, 225, 235, 0.9);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.dashboard-header {
+  position: relative;
+  z-index: 40;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+  gap: 22px;
+  padding: 28px;
+  margin-bottom: 14px;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.page-description,
+.filter-summary,
+.progress-summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.filter-summary {
+  display: inline-flex;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(237, 244, 255, 0.92);
+  border: 1px solid #cfe0ff;
+  font-size: 13px;
+}
+
+.progress-summary {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.filter-panel {
+  position: relative;
+  z-index: 60;
+  overflow: visible;
+  isolation: isolate;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(244, 248, 255, 0.98), rgba(255, 255, 255, 0.92));
+  border: 1px solid #dce6f4;
+}
+
+.filter-field {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  display: grid;
+  gap: 8px;
+}
+
+.filter-field:focus-within,
+.filter-field:hover {
+  z-index: 200;
+}
+
+.filter-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  padding: 18px 20px 18px;
+  min-height: 148px;
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), transparent 55%);
+  pointer-events: none;
+}
+
+.kpi-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kpi-value {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.kpi-description {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.kpi-accent {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  height: 6px;
+  border-radius: 999px;
+  opacity: 0.92;
+}
+
+.tone-neutral .kpi-accent {
+  background: linear-gradient(90deg, #1d4ed8, #60a5fa);
+}
+
+.tone-good .kpi-accent {
+  background: linear-gradient(90deg, #15803d, #4ade80);
+}
+
+.tone-bad .kpi-accent {
+  background: linear-gradient(90deg, #b91c1c, #f87171);
+}
+
+.chart-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.chart-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chart-card,
+.table-card {
+  position: relative;
+  z-index: 1;
+  padding: 18px;
+}
+
+.section-heading {
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.section-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chart-description {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dash-graph {
+  min-height: 320px;
+}
+
+.table-card {
+  margin-top: 6px;
+}
+
+.table-card .dash-table-container .dash-spreadsheet-container {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #dce6f4;
+}
+
+.Select,
+.Select-control,
+.Select-menu-outer,
+.Select-menu,
+.Select-value,
+.Select-placeholder,
+.Select-input,
+.Select-value-label,
+.Select-arrow-zone,
+.Select-clear-zone,
+.filter-field > div,
+.filter-field .dash-dropdown,
+.filter-field .Select,
+.filter-field .Select-control-outer {
+  overflow: visible !important;
+}
+
+.Select {
+  position: relative;
+  z-index: 10;
+}
+
+.Select.is-open,
+.is-open > .Select-control,
+.is-focused > .Select-control {
+  z-index: 500 !important;
+}
+
+.Select-menu-outer {
+  position: absolute !important;
+  z-index: 9999 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(100% + 6px) !important;
+  width: 100% !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18) !important;
+}
+
+.Select-control {
+  position: relative;
+  z-index: 2;
+}
+
+.Select-control-outer,
+.dash-dropdown {
+  position: relative;
+  z-index: 5;
+}
+
+.VirtualizedSelectOption {
+  z-index: 9999 !important;
+}
+
+.chart-card,
+.table-card,
+.kpi-card {
+  isolation: isolate;
+}
+
+@media (max-width: 1180px) {
+  .dashboard-header,
+  .kpi-grid,
+  .chart-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .dashboard-shell {
+    padding: 16px 12px 24px;
+  }
+
+  .dashboard-header,
+  .kpi-grid,
+  .chart-grid-two {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    padding: 20px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .kpi-card {
+    min-height: 122px;
+  }
+}
